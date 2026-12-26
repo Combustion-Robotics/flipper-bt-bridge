@@ -33,6 +33,7 @@ class BridgeService : Service() {
     }
 
     private var server: BridgeServer? = null
+    @Volatile private var destroyed = false
 
     override fun onBind(intent: Intent?) = null
 
@@ -55,6 +56,7 @@ class BridgeService : Service() {
     }
 
     override fun onDestroy() {
+        destroyed = true
         if (server != null) status = "Stopped"
         server?.stop()
         running = false
@@ -67,6 +69,7 @@ class BridgeService : Service() {
         if (device.bondState != BluetoothDevice.BOND_BONDED) throw IOException("the Flipper is not paired")
         var last: IOException? = null
         repeat(CONNECT_TRIES) {
+            if (destroyed) throw IOException("stopped")
             val link = BleLink(this, device, onData, onLost)
             try {
                 link.open(CONNECT_TIMEOUT_MS)

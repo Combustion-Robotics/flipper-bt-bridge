@@ -1,8 +1,6 @@
 name: build
 on:
-  push:
-    branches: [main]
-  pull_request:
+  push: # not pull_request: a stranger's fork must not produce an APK here
   workflow_dispatch:
 permissions:
   contents: read

@@ -18,7 +18,7 @@ Needs Android 12+, [Termux](https://f-droid.org/packages/com.termux/) with Claud
 
 ### 2. Install the app
 1. In the phone's browser, sign in to GitHub and open this repo's **Actions** tab.
-2. Open the newest green **build** run and download **flipper-bridge-apk** under *Artifacts*.
+2. Open the newest green **build** run on branch **main** and download **flipper-bridge-apk** under *Artifacts*.
 3. Unzip it in the file manager, tap `app-debug.apk` and allow the install.
 4. Open **Flipper Bridge** and allow both permissions.
 5. Pick your Flipper, tap **Start**, then **Copy token**. The status says "Waiting for Claude".
@@ -76,7 +76,7 @@ The app connects to the Flipper when Claude first uses it and disconnects when C
 |---|---|
 | the Flipper Bridge app is not running | Open the app, tap **Start** |
 | wrong token | Tap **Copy token** and repeat step 4 |
-| another client is connected | Close other Claude sessions that use the Flipper |
+| another client is connected | Close other Claude sessions that use the Flipper. After an aborted connection, wait a minute |
 | no answer from the Flipper | Flipper Bluetooth on? Official app closed? No Bluetooth remote app open on the Flipper? |
 | subscribe, status ... | Forget the Flipper in Android settings and pair it again |
 | `/mcp` shows a timeout | Start Claude with `MCP_TIMEOUT=60000 claude` |

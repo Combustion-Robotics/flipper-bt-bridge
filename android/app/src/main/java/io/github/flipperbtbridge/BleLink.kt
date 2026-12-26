@@ -44,13 +44,14 @@ class BleLink(
     private var chunk = 20
     private var credits = 0 // bytes the Flipper can still take
     private var writing = false
+    private var setupDone = false
     private var opened = false // from here on a lost link is reported through onLost
 
     fun open(timeoutMs: Long) {
         gatt = device.connectGatt(context, false, this, BluetoothDevice.TRANSPORT_LE)
         try {
             waitUntil(timeoutMs, "no answer from the Flipper (Bluetooth on? official app closed?)") {
-                opened = credits > 0
+                opened = setupDone && credits > 0
                 opened
             }
         } catch (e: IOException) {
@@ -148,7 +149,10 @@ class BleLink(
 
     override fun onCharacteristicRead(g: BluetoothGatt, char: BluetoothGattCharacteristic, status: Int) {
         if (status != BluetoothGatt.GATT_SUCCESS) return check(false, "flow control read, status $status")
-        update { if (credits == 0) credits = readCredits(char) } // else a notification was faster
+        update {
+            if (credits == 0) credits = readCredits(char) // else a notification was faster
+            setupDone = true
+        }
     }
 
     // ---- running link
