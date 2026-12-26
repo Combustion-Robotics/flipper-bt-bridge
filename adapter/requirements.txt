@@ -1,0 +1,1 @@
+flipper-zero-mcp @ https://github.com/Cir0cuit/Flipper-Zero-MCP/archive/ad8af0007790512a4344fd337526d167787e8203.zip

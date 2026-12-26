@@ -1,0 +1,13 @@
+flipper-bt-bridge, licensed under the GNU General Public License version 3 only (see LICENSE).
+
+Flipper-Zero-MCP
+  https://github.com/Cir0cuit/Flipper-Zero-MCP, GPL-3.0-only
+  Installed unmodified as a dependency; adapter/flipper_bridge_mcp.py plugs into it.
+
+Flipper Android App
+  https://github.com/flipperdevices/Flipper-Android-App, MIT
+  Copyright (c) 2020 Flipper Zero
+  Reference for the Bluetooth UUIDs, connection steps and flow control in BleLink.kt.
+  No source files were copied.
+
+Flipper Zero is a trademark of Flipper Devices Inc. This project is not affiliated with it.
